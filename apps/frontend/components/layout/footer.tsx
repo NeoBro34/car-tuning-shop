@@ -1,15 +1,26 @@
 import { Link } from "@/i18n/navigation";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowUpRight,
+  Camera,
+  Globe2,
+  Languages,
+  Mail,
+  MapPin,
+  Phone,
+  Play,
+  Radio,
+} from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 const footerLinks = [
   {
-    titleKey: "what",
+    titleKey: "categoriesTitle",
     links: [
-      { href: "/products", labelKey: "performanceParts" },
-      { href: "/products", labelKey: "accessories" },
-      { href: "/products", labelKey: "fitment" },
-      { href: "/cart", labelKey: "cart", namespace: "Common" },
+      { href: "/products", label: "Exhaust" },
+      { href: "/products", label: "Suspension" },
+      { href: "/products", label: "Turbo" },
+      { href: "/products", label: "Wheels" },
     ],
   },
   {
@@ -32,13 +43,27 @@ const footerLinks = [
   },
 ];
 
+const socialLinks = [
+  { href: "https://www.instagram.com", icon: Camera, label: "Instagram" },
+  { href: "https://www.youtube.com", icon: Play, label: "YouTube" },
+  { href: "https://www.facebook.com", icon: Radio, label: "Community" },
+];
+
 export function Footer() {
   const common = useTranslations("Common");
   const t = useTranslations("Footer");
 
   return (
     <footer className="relative overflow-hidden bg-zinc-950 text-white">
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,#09090b_0%,#18181b_42%,#7f1d1d_100%)]" />
+      <Image
+        alt="Sport tuned BMW performance car"
+        className="object-cover object-center opacity-65"
+        fill
+        sizes="100vw"
+        src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=2200&q=82"
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.66)_48%,rgba(127,29,29,0.4)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(249,115,22,0.22),transparent_28rem),linear-gradient(180deg,rgba(9,9,11,0.28)_0%,rgba(9,9,11,0.9)_100%)]" />
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-300/60 to-transparent" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -74,12 +99,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-10 py-10 lg:grid-cols-[1fr_1.2fr]">
+        <div className="grid gap-10 py-10 lg:grid-cols-[1fr_1.25fr]">
           <div className="space-y-5">
             <Link
-              className="inline-flex items-center text-2xl font-black tracking-tight text-white"
+              className="inline-flex items-center gap-3 text-2xl font-black tracking-tight text-white"
               href="/"
             >
+              <span className="grid size-10 place-items-center rounded-md bg-gradient-to-br from-red-500 to-orange-500">
+                <Globe2 aria-hidden="true" className="size-5" />
+              </span>
               Car Tuning Shop
             </Link>
             <div className="grid gap-3 text-sm font-semibold text-zinc-300">
@@ -95,6 +123,28 @@ export function Footer() {
                 <MapPin aria-hidden="true" className="size-4 text-red-200" />
                 {t("location")}
               </p>
+              <p className="flex items-center gap-3">
+                <Languages aria-hidden="true" className="size-4 text-red-200" />
+                English / O'zbek / Русский / 한국어
+              </p>
+            </div>
+            <div className="flex gap-2">
+              {socialLinks.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <a
+                    aria-label={item.label}
+                    className="grid size-10 place-items-center rounded-md border border-white/10 bg-white/[0.06] text-zinc-300 transition hover:border-orange-300/45 hover:text-white"
+                    href={item.href}
+                    key={item.label}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    <Icon aria-hidden="true" className="size-4" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
@@ -106,14 +156,18 @@ export function Footer() {
                 </h3>
                 <ul className="mt-4 grid gap-3">
                   {group.links.map((link) => (
-                    <li key={`${group.titleKey}-${link.labelKey}`}>
+                    <li
+                      key={`${group.titleKey}-${"label" in link ? link.label : link.labelKey}`}
+                    >
                       <Link
                         className="text-sm font-semibold text-zinc-300 transition hover:text-white"
                         href={link.href}
                       >
-                        {link.namespace === "Common"
-                          ? common(link.labelKey)
-                          : t(link.labelKey)}
+                        {"label" in link
+                          ? link.label
+                          : link.namespace === "Common"
+                            ? common(link.labelKey)
+                            : t(link.labelKey)}
                       </Link>
                     </li>
                   ))}
